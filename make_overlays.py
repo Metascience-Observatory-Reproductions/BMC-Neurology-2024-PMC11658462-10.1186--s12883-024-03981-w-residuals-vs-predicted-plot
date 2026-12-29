@@ -26,6 +26,10 @@ from matplotlib.lines import Line2D  # noqa: E402
 
 from replay import DATA, TOL
 
+import fetch_sources
+
+fetch_sources.fetch()   # downloads what this script reads into sources/, if it is not there
+
 HERE = Path(__file__).resolve().parent
 PDF = HERE / "sources" / "12883_2024_3981_MOESM1_ESM.pdf"
 OUT = HERE / "overlays"

@@ -19,6 +19,10 @@ from pathlib import Path
 import fitz
 import numpy as np
 
+import fetch_sources
+
+fetch_sources.fetch()   # downloads what this script reads into sources/, if it is not there
+
 HERE = Path(__file__).resolve().parent
 PDF = HERE / "sources" / "12883_2024_3981_MOESM1_ESM.pdf"
 NAME = "BMC-Neurology-2024-PMC11658462-10.1186--s12883-024-03981-w-residuals-vs-predicted-plot"

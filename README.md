@@ -198,6 +198,7 @@ cover the rest of the reproduction.
 | `compare.csv` | published, generated (exact) and diff for both coordinates of each dot, with its stream positions |
 | `checks.py` | the supporting observations |
 | `make_overlays.py`, `overlays/` | the figure comparison above (needs the supplementary PDF in `sources/`) |
+| `fetch_sources.py` | downloads the published PDF that the figure scripts read into `sources/` (public PMC Open Access copy, SHA-256 checked); the scripts call it themselves |
 | `screen/` | input and output of the independent `rngdetect screen` |
 | `rngdetect_replay_kit/` | the `rngdetect` replay kit: `published_values.csv` (each matched value with its sheet and cell), `replay.py`, `replay.R`, and the `compare.csv` they write |
 
@@ -208,8 +209,8 @@ pip install -r requirements.txt
 python replay.py
 python checks.py
 Rscript replay.R
-python extract_figure_points.py   # optional: rebuilds the CSV from sources/12883_2024_3981_MOESM1_ESM.pdf
-python make_overlays.py           # optional: redraws overlays/ (needs the same PDF)
+python extract_figure_points.py   # first downloads what it reads into sources/ (fetch_sources.py)
+python make_overlays.py   # first downloads what it reads into sources/ (fetch_sources.py)
 cd rngdetect_replay_kit && python replay.py && Rscript replay.R
 ```
 
